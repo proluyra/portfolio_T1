@@ -1,0 +1,635 @@
+/* --------------------------------------------------------------------------
+  VARIÁVEIS GLOBAIS
+   Define variáveis globais para estilizações que serão usadas várias vezes 
+   no código.
+-------------------------------------------------------------------------- */
+:root {
+    /*Cores*/
+    --cor-fundo: #fca89d;
+    --cor-fundo-alt: #ffffff;
+    --cor-texto: #101828;
+    --cor-primaria: #607a6b;
+    --cor-primaria-escura: #485c50;
+    --cor-texto-variacao: #486b57;
+    --cor-texto-suave: #3d4759;
+    --cor-borda: #afc7b9;
+
+    /*Fontes*/
+    --fonte-titulo: "Space Grotesk";
+    --fonte-texto: "Tahoma";
+    --fonte-mono: "JetBrains Mono";
+
+    /*Outros*/
+    --sombra-card: 0 8px 24px #10182814;
+
+    /*Variáveis criadas para o modo escuro (no modo claro mantêm os valores de sempre)*/
+    --cor-cabecalho: rgba(245, 247, 250, 0.85); /*Fundo translúcido do cabeçalho*/
+    --cor-rodape: #101828; /*Fundo da seção de contato*/
+    --cor-texto-botao: #000000; /*Texto do botão principal*/
+    --cor-primaria-fraca: rgba(96, 122, 107, 0.1); /*Cor primária bem clara, para fundos de etiquetas*/
+}
+
+/* --------------------------------------------------------------------------
+  Classes Genéricas. Serão chamadas várias vezes na página
+-------------------------------------------------------------------------- */
+* { /*Classe que aplica para tudo dentro da página*/
+  margin: 0; /*Zera as margens da página*/
+  padding: 0; /*Zera os espaçamentos da página*/
+  box-sizing: border-box; /*Incluir padding e borda dentro da largura/altura definida para o elemento. Sem isso, os dois aumentariam o tamanho do elemento além do width definido.*/
+  scroll-behavior: smooth; /*Clicar no menu desliza suavemente até a seção, em vez de "pular"*/
+  scroll-padding-top: 100px; /*Deixa 100px livres no topo, para o cabeçalho fixo não cobrir o título da seção*/
+}
+
+body { /*Classe específica para o BODY da página*/
+    font-family: var(--fonte-texto); /*Fonte padrão do site todo*/
+    color: var(--cor-texto); /*Cor da fonte padrão do site todo*/
+    background-color: var(--cor-fundo);/*Cor do fundo do site todo*/
+    line-height: 1.5; /*Espaçamento entre linhas para o site todo*/
+}
+
+img { /*Classe para as imagens da página*/
+  max-width: 100%; /*Tamanho máximo da imagem. Não permite ultrapassar.*/
+}
+
+h1, h2, h3 { /*Classe para os títulos da página H1, H2 e H3*/
+  font-family: var(--fonte-titulo); /*Fonte padrão de todos os títulos H1, H2 e H3*/
+  line-height: 1.2; /*Espaçamento entre linhas para todos os H1, H2 e H3*/
+}
+
+a { /*Classe para os links da página*/
+  text-decoration: none; /*Retira decorações padrão do texto. Ex.: sublinhado*/
+  color: inherit; /*Usa a cor do elemento pai, em vez do azul padrão dos links*/
+}
+
+.container { /*Classe para estilizar de forma padronizada os DIVs "pai" da página*/
+  width: 100%; /*Tamanho*/
+  max-width: 1100px; /*Tamanho máximo em pixels*/
+  margin: 0 auto; /*Ajuste de margens nesse elemento*/
+  padding: 0 24px; /*Ajuste de espaçamento nesse elemento*/
+}
+
+/* Etiqueta em estilo "tag de HTML", usada como pequeno título
+   no topo de cada seção. É o elemento de assinatura do layout. */
+.tag-secao {
+  display: inline-block; /*Permite dar padding sem ocupar a linha inteira, como um <div> ocuparia*/
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, títulos como tag HTML*/
+  font-size: 14px; /*Tamanho do texto dentro da etiqueta*/
+  color: var(--cor-primaria); /*Cor do texto, usando a cor de destaque do site*/
+  background-color: var(--cor-primaria-fraca); /*Mesma cor de --cor-primaria, só que bem clara (10% de opacidade)*/
+  padding: 4px 12px; /*Espaçamento interno que dá o formato de "pílula"*/
+  border-radius: 6px; /*Arredonda os cantos*/
+  margin-bottom: 16px; /*Espaço abaixo da etiqueta, separando do título que vem em seguida*/
+}
+
+/* BOTÕES — dois estilos: preenchido (ação principal) e contornado (ação secundária). */
+.botao {
+  display: inline-block; /*Permite dar padding sem quebrar linha*/
+  font-family: var(--fonte-texto); /*Usa a fonte de texto padrão do site*/
+  font-size: 20px; /*Tamanho do texto do botão*/
+  font-weight: 600; /*Deixa o texto do botão em negrito*/
+  padding: 12px 28px; /*Espaçamento interno que dá o "corpo" do botão*/
+  border-radius: 999px; /*Valor bem alto força o formato de pílula, com as pontas totalmente arredondadas*/
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /*Anima suavemente a posição e a sombra no hover, em vez de mudar de forma brusca*/
+}
+
+.botao:hover {  
+  transform: translateY(-2px); /*Sobe o botão 2px ao passar o mouse, dando sensação de "flutuar"*/
+}
+
+.botao-primario {
+  background-color: var(--cor-texto-botao); /*Fundo com a cor de destaque do site*/
+  color: #ffffff; /*Texto branco, para contrastar com o fundo colorido*/
+  box-shadow: 0 8px 20px rgba(96,122,107, 0.35); /*Sombra na mesma cor do fundo (com transparência), reforçando o destaque*/
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-primaria-escura); /*Escurece o fundo ao passar o mouse, como retorno visual do hover*/
+}
+
+.botao-secundario {
+  border: 2px solid var(--cor-borda); /*Contorno visível, já que este botão não tem fundo colorido*/
+  color: var(--cor-texto); /*Usa a cor de texto padrão do site*/
+}
+
+.botao-secundario:hover {
+  border-color: var(--cor-primaria); /*Contorno muda para a cor de destaque ao passar o mouse*/
+  color: var(--cor-primaria); /*Texto acompanha a mudança de cor do contorno*/
+}
+
+.botao-tema{
+  margin-left: 24px; /*Afasta o botão do menu*/
+  font-size: 24px; /*Tamanho do emoji*/
+  background: none; /*Remove o fundo padrão do botão*/
+  border: none; /*Remove a borda padrão do botão*/
+  cursor: pointer; /*Indica que é clicável*/
+}
+
+/*Estilização padrão para o título da seção*/
+.titulo-secao {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+/*Estilização padrão para o sub-título da seção*/
+.subtitulo-secao {
+  color: var(--cor-texto-suave);
+  max-width: 560px;
+  margin-bottom: 48px;
+}
+
+/* --------------------------------------------------------------------------
+   CABEÇALHO / MENU DE NAVEGAÇÃO
+   Usamos Flexbox para colocar a logo de um lado e os links do outro,
+   com alinhamento vertical centralizado.
+   -------------------------------------------------------------------------- */
+.cabecalho {
+  position: sticky; /*Mantém o cabeçalho grudado no topo ao rolar a página*/
+  top: 0; /*Distância do topo em que o cabeçalho "gruda"*/
+  z-index: 100; /*Garante que o cabeçalho fique por cima do conteúdo que passa por baixo dele*/
+  background-color: var(--cor-cabecalho); /*Fundo quase branco, com transparência para o efeito de vidro fosco*/
+  backdrop-filter: blur(8px); /*Desfoca o conteúdo que aparece atrás do cabeçalho ao rolar*/
+  border-bottom: 1px solid var(--cor-borda); /*Linha fina separando o cabeçalho do restante da página*/
+}
+
+.cabecalho .container {
+  display: flex; /*Alinha a logo e o menu lado a lado, na horizontal*/
+  align-items: center; /*Centraliza os itens verticalmente dentro do cabeçalho*/
+  justify-content: space-between; /*Empurra a logo para a esquerda e o menu para a direita*/
+  height: 100px; /*Altura fixa do cabeçalho*/
+}
+
+.logo {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  font-weight: bold; /*Deixa o texto da logo em negrito*/
+  font-size: 28px; /*Tamanho do texto da logo*/
+}
+
+.logo span {
+  color: var(--cor-texto-variacao); /*Cor de destaque aplicada só à parte da logo dentro do <span>*/
+}
+
+.menu {
+  display: flex; /*Alinha os links do menu lado a lado, na horizontal*/
+  gap: 32px; /*Espaço fixo entre os links*/
+}
+
+.menu a {
+  font-size: 24px; /*Tamanho do texto dos links do menu*/
+  position: relative; /*Ponto de referência para o ::after se posicionar*/
+  padding-bottom: 4px; /*Espaço abaixo do texto, onde o sublinhado animado vai aparecer*/
+}
+
+/* Sublinhado animado ao passar o mouse: começa com largura 0
+   e cresce até 100% usando transition. */
+.menu a::after {
+  content: ""; /*Cria um elemento vazio, usado só para desenhar o sublinhado*/
+  position: absolute; /*Posiciona em relação ao <a> pai, graças ao position: relative acima*/
+  left: 0; /*Alinha à esquerda do link*/
+  bottom: 0; /*Encosta na base do link, logo abaixo do texto*/
+  width: 0%; /*Começa com largura zero — ou seja, invisível*/
+  height: 2px; /*Espessura da linha do sublinhado*/
+  background-color: var(--cor-texto); /*Cor do sublinhado*/
+  transition: width 0.25s ease; /*Anima a largura suavemente, criando o efeito de "crescer"*/
+}
+
+.menu a:hover::after {
+  width: 100%; /*No hover, a largura cresce até 100%, revelando o sublinhado inteiro*/
+}
+
+/* --------------------------------------------------------------------------
+   APRESENTAÇÃO
+   Grid de 2 colunas: texto de um lado, foto do outro.
+   -------------------------------------------------------------------------- */
+.apresentacao {
+  padding: 96px 0; /*Espaço interno acima e abaixo da seção de apresentação*/
+}
+
+.apresentacao .container {
+  display: grid; /*Organiza o conteúdo da seção em colunas*/
+  grid-template-columns: 1.1fr 0.9fr; /*Duas colunas: texto um pouco mais larga que a da foto*/
+  gap: 48px; /*Espaço entre as duas colunas*/
+  align-items: center; /*Centraliza o conteúdo verticalmente dentro do grid*/
+}
+
+.apresentacao-titulo {
+  font-size: 80px; /*Tamanho do texto do título de apresentação*/
+  margin-bottom: 16px; /*Espaço abaixo do título*/
+}
+
+.apresentacao-titulo .destaque {
+  color: var(--cor-primaria); /*Aplica a cor de destaque a uma palavra específica dentro do título*/
+}
+
+.apresentacao-cargo {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  color: var(--cor-texto-suave); /*Cor suave, de menor contraste que o título*/
+  font-size: 20px; /*Tamanho do texto do cargo/profissão*/
+  margin-bottom: 20px; /*Espaço abaixo do texto de cargo*/
+}
+
+.apresentacao-bio {
+  color: var(--cor-texto-suave); /*Mesma cor suave usada no cargo*/
+  font-size: 24px; /*Tamanho do texto da biografia*/
+  max-width: 480px; /*Limita a largura do texto, para não esticar demais em telas largas*/
+  margin-bottom: 32px; /*Espaço abaixo da biografia*/
+}
+
+.apresentacao-botoes {
+  display: flex; /*Alinha os dois botões lado a lado, na horizontal*/
+  gap: 16px; /*Espaço fixo entre os botões*/
+  flex-wrap: wrap; /*Se não couberem lado a lado, o segundo botão desce para a linha de baixo em vez de espremer*/
+}
+
+.apresentacao-foto {
+  width: 70%; /*Encolhe a foto para não ocupar 100% da coluna do grid*/
+}
+
+.apresentacao-foto img {
+  border-radius: 24px; /*Arredonda os cantos da imagem*/
+  box-shadow: var(--sombra-card); /*Sombra padrão do site, dando profundidade à foto*/
+  background-color: var(--cor-cabecalho); /*Fundo por trás da imagem, para o PNG não "puxar" a cor do fundo da seção*/
+}
+
+/* --------------------------------------------------------------------------
+  SOBRE MIM
+   Grid de 2 colunas: texto + lista de informações rápidas.
+-------------------------------------------------------------------------- */
+.sobre {
+  padding: 96px 0; /*Espaço interno acima e abaixo da seção*/
+  background-color: var(--cor-fundo-alt); /*Fundo branco, destacando esta seção do resto da página*/
+}
+
+.sobre .container > .tag-secao, /*Explicar para os alunos: quando coloca > .tag-secao, estou dizendo que somente o .tag-secao que está dentro de .sobre e .container vai receber a classe abaixo. Os outros não recebem.*/
+.sobre .container > .titulo-secao,
+.sobre .container > .subtitulo-secao {
+  text-align: left; /*Garante alinhamento à esquerda, mesmo que algo mude o padrão no futuro*/
+}
+
+.sobre-grid {
+  display: grid; /*Organiza o conteúdo da seção em colunas*/
+  grid-template-columns: 1.3fr 0.7fr; /*Duas colunas: texto mais larga que a lista de informações*/
+  gap: 48px; /*Espaço entre as duas colunas*/
+}
+
+.sobre-texto p {
+  margin-bottom: 16px; /*Espaço entre os parágrafos do texto*/
+  color: var(--cor-texto-suave); /*Cor de menor contraste, para o texto corrido*/
+  font-size: 18px;
+}
+
+.info-rapida {
+  background-color: var(--cor-fundo); /*Fundo do cartão de informações rápidas*/
+  border-radius: 16px; /*Arredonda os cantos do cartão*/
+  padding: 32px; /*Espaçamento interno do cartão*/
+}
+
+.info-rapida li {
+  display: flex; /*Alinha o rótulo e o valor lado a lado*/
+  justify-content: space-between; /*Empurra o rótulo para a esquerda e o valor para a direita*/
+  padding: 12px 0; /*Espaço acima de cada linha*/
+  border-bottom: 1px solid var(--cor-borda); /*Linha fina separando cada item da lista*/
+  font-size: 18px; /*Tamanho do texto de cada item*/
+}
+
+.info-rapida li:last-child {
+  border-bottom: none; /*Remove a linha do último item, para não sobrar uma borda solta no final*/
+}
+
+.info-rapida .rotulo {
+  color: var(--cor-texto-suave); /*Cor suave, diferenciando o rótulo do valor*/
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  font-size: 16px; /*Tamanho do texto do rótulo, menor que o valor*/
+}
+/* --------------------------------------------------------------------------
+   FORMAÇÃO ACADÊMICA 
+   -------------------------------------------------------------------------- */
+.formacao {
+  padding: 96px 0; /*Espaço interno acima da seção*/
+}
+
+.linha-tempo {
+  padding-left: 22px; /*Espaço padrão de uma lista, só o suficiente pro marcador aparecer*/
+}
+
+.item-tempo {
+  margin-bottom: 28px; /*Espaço entre um item da formação e o próximo*/
+}
+
+.item-tempo::marker {
+  color: var(--cor-primaria); /*Pinta o marcador que a lista já desenha sozinha, na cor de destaque do site*/
+  font-size: 28px; /*Deixa o marcador um pouco maior, sem precisar mexer no tamanho do texto*/
+}
+
+.periodo {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  font-size: 13px; /*Tamanho do texto do período*/
+  color: var(--cor-primaria); /*Cor de destaque, chamando atenção pra data*/
+  margin-bottom: 4px; /*Espaço abaixo da data*/
+}
+/* --------------------------------------------------------------------------
+   CURSOS
+   Grid responsivo: o navegador decide sozinho quantas colunas cabem,
+   com auto-fit + minmax. Chamado de grid "inteligente".
+   -------------------------------------------------------------------------- */
+.cursos {
+  padding: 96px 0; /*Espaço interno acima da seção*/
+  background-color: var(--cor-fundo-alt); /*Fundo branco, mesma lógica usada em "sobre"*/
+}
+
+.cursos-grid {
+  display: grid; /*Organiza os cursos em grade*/
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /*Cria quantas colunas de ~240px couberem na tela*/
+  gap: 24px; /*Espaço entre os cartões*/
+}
+
+.curso-card {
+  background-color: var(--cor-fundo); /*Fundo salmão do cartão, contrastando com o branco da seção*/
+  border-radius: 16px; /*Arredonda os cantos do cartão*/
+  padding: 28px; /*Espaçamento interno do cartão*/
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /*Anima suavemente a posição e a sombra no hover*/
+}
+
+.curso-card:hover {
+  transform: translateY(-4px); /*Sobe o cartão 4px ao passar o mouse*/
+  box-shadow: var(--sombra-card); /*Adiciona sombra só no hover, dando sensação de profundidade*/
+}
+
+.curso-icone {
+  font-size: 1.6rem; /*Tamanho do emoji/ícone do curso*/
+  margin-bottom: 16px; /*Espaço abaixo do ícone*/
+}
+
+.curso-card h3 {
+  font-size: 16px; /*Tamanho do nome do curso*/
+  margin-bottom: 6px; /*Espaço abaixo do título*/
+}
+
+.curso-card p {
+  color: var(--cor-texto-suave); /*Cor suave para a descrição do curso*/
+  font-size: 14px; /*Tamanho do texto da descrição*/
+  margin-bottom: 16px; /*Espaço abaixo da descrição*/
+}
+
+.curso-carga {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  font-size: 14px; /*Tamanho do texto da carga horária*/
+  color: var(--cor-primaria); /*Cor de destaque*/
+  background-color: var(--cor-primaria-fraca); /*Fundo claro atrás do texto*/
+  padding: 4px 10px; /*Espaçamento interno, formato de pílula*/
+  border-radius: 6px; /*Arredonda os cantos da etiqueta*/
+}
+
+/* --------------------------------------------------------------------------
+  PROJETOS
+  Cada projeto é um cartão com imagem, texto e "tags" de tecnologia.
+-------------------------------------------------------------------------- */
+.projetos {
+  padding: 96px 0; /*Espaço interno acima e abaixo da seção*/
+}
+
+.projetos-grid {
+  display: grid; /*Organiza os projetos em grade*/
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /*Cria quantas colunas de ~300px couberem na tela, sozinho*/
+  gap: 32px; /*Espaço entre os cartões*/
+}
+
+.projeto-card {
+  background-color: var(--cor-fundo-alt); /*Fundo branco do cartão*/
+  border-radius: 16px; /*Arredonda os cantos do cartão*/
+  overflow: hidden; /*Esconde qualquer parte da imagem que ultrapasse os cantos arredondados*/
+  box-shadow: var(--sombra-card); /*Sombra padrão do site, dando profundidade ao cartão*/
+  transition: transform 0.2s ease; /*Anima suavemente a posição no hover*/
+}
+
+.projeto-card:hover {
+  transform: translateY(-6px); /*Sobe o cartão 6px ao passar o mouse*/
+}
+
+.projeto-imagem {
+  aspect-ratio: 3 / 2; /*Mantém a proporção 3:2, não importa o tamanho da imagem original*/
+  overflow: hidden; /*Corta qualquer parte da imagem que ultrapasse essa proporção*/
+}
+
+.projeto-imagem img {
+  width: 100%; /*Imagem preenche toda a largura do espaço reservado*/
+  height: 100%; /*Imagem preenche toda a altura do espaço reservado*/
+  object-fit: cover; /*Corta a imagem para preencher o espaço, sem distorcer nem esticar*/
+}
+
+.projeto-corpo {
+  padding: 24px; /*Espaçamento interno da parte de texto do cartão*/
+}
+
+.projeto-corpo h3 {
+  font-size: 18px; /*Tamanho do título do projeto*/
+  margin-bottom: 8px; /*Espaço abaixo do título*/
+}
+
+.projeto-corpo p {
+  color: var(--cor-texto-suave); /*Cor suave para a descrição*/
+  font-size: 14px; /*Tamanho do texto da descrição*/
+  margin-bottom: 16px; /*Espaço abaixo da descrição*/
+}
+
+.projeto-tags {
+  display: flex; /*Alinha as etiquetas de tecnologia lado a lado*/
+  flex-wrap: wrap; /*Quebra para a próxima linha se não couberem todas*/
+  gap: 8px; /*Espaço entre as etiquetas*/
+  margin-bottom: 20px; /*Espaço abaixo do grupo de etiquetas*/
+}
+
+.projeto-tags span {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  font-size: 14px; /*Tamanho do texto de cada etiqueta*/
+  background-color: var(--cor-fundo); /*Fundo da etiqueta*/
+  border: 1px solid var(--cor-borda); /*Contorno sutil*/
+  padding: 4px 10px; /*Espaçamento interno, formato de pílula*/
+  border-radius: 6px; /*Arredonda os cantos da etiqueta*/
+}
+
+.projeto-links {
+  display: flex; /*Alinha os links lado a lado*/
+  gap: 20px; /*Espaço entre os links*/
+  font-size: 14px; /*Tamanho do texto dos links*/
+  font-weight: 600; /*Deixa os links em negrito*/
+}
+
+.projeto-links a {
+  color: var(--cor-primaria); /*Cor de destaque*/
+}
+
+.projeto-links a:hover {
+  text-decoration: underline; /*Sublinha o link ao passar o mouse*/
+}
+
+/* --------------------------------------------------------------------------
+   CONTATO / RODAPÉ
+   Seção escura para fechar o site com contraste em relação ao resto
+   da página, reforçando que é a "última parada".
+-------------------------------------------------------------------------- */
+.contato {
+  padding: 96px 0 48px; /*Três valores: espaço em cima, nos lados (0) e embaixo — menor embaixo por ser a última seção da página*/
+  background-color: var(--cor-rodape); /*Fundo escuro, destacando esta seção como o fechamento do site*/
+  color: #ffffff; /*Texto branco, para contrastar com o fundo escuro*/
+  text-align: center; /*Centraliza todo o conteúdo da seção*/
+}
+
+.contato .tag-secao {
+  background-color: rgba(255, 255, 255, 0.1); /*Sobrescreve o fundo padrão da etiqueta por um tom claro e translúcido, adequado ao fundo escuro*/
+}
+
+.contato .titulo-secao {
+  color: #ffffff; /*Sobrescreve a cor do título para branco, já que o padrão é escuro*/
+}
+
+.contato .subtitulo-secao {
+  color: rgba(255, 255, 255, 0.6); /*Branco com transparência, criando um texto mais suave que o título*/
+  margin: 0 auto 40px; /*Centraliza o bloco e adiciona espaço abaixo dele*/
+}
+
+.contato-botoes {
+  display: flex; /*Alinha os botões lado a lado*/
+  justify-content: center; /*Centraliza os botões horizontalmente*/
+  gap: 16px; /*Espaço entre os botões*/
+  margin-bottom: 64px; /*Espaço abaixo do grupo de botões*/
+  flex-wrap: wrap; /*Quebra para a próxima linha em telas menores*/
+}
+
+.redes-sociais {
+  display: flex; /*Alinha os ícones/links de redes sociais lado a lado*/
+  justify-content: center; /*Centraliza o grupo horizontalmente*/
+  gap: 24px; /*Espaço entre os links*/
+  margin-bottom: 40px; /*Espaço abaixo do grupo*/
+}
+
+.redes-sociais a {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+  font-size: 0.9rem; /*Tamanho do texto de cada link*/
+  color: rgba(255, 255, 255, 0.7); /*Branco quase opaco, legível mas suave*/
+  border: 1px solid rgba(255, 255, 255, 0.2); /*Contorno sutil e translúcido*/
+  padding: 8px 16px; /*Espaçamento interno, formato de pílula*/
+  border-radius: 999px; /*Cantos totalmente arredondados, mesmo truque dos botões*/
+  transition: border-color 0.2s ease, color 0.2s ease; /*Anima suavemente a cor e o contorno no hover*/
+}
+
+.redes-sociais a:hover {
+  border-color: var(--cor-primaria); /*Contorno destaca na cor de destaque do site ao passar o mouse*/
+  color: var(--cor-primaria); /*Texto acompanha a mesma cor*/
+}
+
+.rodape-texto {
+  font-size: 0.8rem; /*Tamanho pequeno, discreto*/
+  color: rgba(255, 255, 255, 0.4); /*Branco bem apagado, o elemento de menor destaque da seção*/
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, reforçando a estética de código*/
+}
+
+/* --------------------------------------------------------------------------
+   BOTÃO DO MENU MOBILE (HAMBÚRGUER)
+   Por padrão fica escondido — só aparece dentro da media query, quando o
+   menu grande não cabe mais na tela.
+-------------------------------------------------------------------------- */
+.menu{
+  margin-left: auto;
+}
+
+.menu-toggle {
+  display: none; /*Escondido no desktop — o menu grande (.menu) já aparece*/
+  font-size: 28px; /*Tamanho do ícone ☰*/
+  background: none; /*Remove o fundo padrão de botão*/
+  border: none; /*Remove a borda padrão de botão*/
+  color: var(--cor-texto); /*Mesma cor usada no resto do cabeçalho*/
+  cursor: pointer; /*Indica que é clicável*/
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVIDADE
+   Media query: a partir daqui, essas regras substituem as de cima — mas só
+   quando a largura da tela for 860px ou menos.
+-------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+
+  /*APRESENTAÇÃO: as duas colunas (texto + foto) viram uma só, empilhadas*/
+  .apresentacao .container {
+    grid-template-columns: 1fr; /*Era 1.1fr 0.9fr (2 colunas) — agora 1 coluna só*/
+    text-align: center; /*Centraliza o texto, já que a foto também fica centralizada*/
+  }
+
+  .apresentacao-texto {
+    min-width: 0; /*Sem isso, um item de grid nunca encolhe menos que o conteúdo mais largo (o título) — e empurra a página pra fora da tela*/
+  }
+
+  .apresentacao-titulo {
+    font-size: 48px; /*Era 80px — grande demais pra uma tela de celular*/
+  }
+
+  .apresentacao-bio {
+    max-width: 100%; /*Era 480px — usa a largura toda disponível*/
+    margin-left: auto; /*Centraliza o bloco de texto*/
+    margin-right: auto;
+  }
+
+  .apresentacao-botoes {
+    justify-content: center; /*Centraliza os botões, já que o texto está centralizado*/
+  }
+
+  .apresentacao-foto {
+    width: 100%; /*Era 70% — ocupa a largura toda, já que não divide mais coluna com o texto*/
+    margin-top: 32px; /*Espaço entre o texto e a foto, agora que estão empilhados*/
+  }
+
+  /*SOBRE MIM: mesma lógica — texto e lista de informações viram 1 coluna*/
+  .sobre-grid {
+    grid-template-columns: 1fr; /*Era 1.3fr 0.7fr — agora empilhados*/
+  }
+
+  /*MENU: esconde o menu grande, mostra o botão hambúrguer no lugar dele*/
+  .menu {
+    display: none; /*Não cabe mais na tela — some até termos JavaScript pra abrir/fechar*/
+  }
+
+  .menu-toggle {
+    display: block; /*Agora aparece, já que o menu grande sumiu*/
+  }
+
+  .botao-tema{
+    margin-left: auto; /*No celular, empurra o botão de tema para perto do hamburguer*/
+    margin-right: 16px; /*Espaço entre o botão de tema e o hamburguer*/
+  }
+  
+  /*MENU ABERTO: o JS adiciona a classe .aberto e o menu reaparece como lista*/
+  .menu.aberto {
+    display: flex; /*Sobrescreve o display:none de cima — o menu volta a aparecer*/
+    flex-direction: column; /*Links um embaixo do outro, em vez de lado a lado*/
+    position: absolute; /*Sai do fluxo e fica "pendurado" no cabeçalho*/
+    top: 100%; /*Começa exatamente onde o cabeçalho termina*/
+    left: 0; /*Alinha à esquerda da tela*/
+    right: 0; /*Alinha à direita — ocupa a largura toda*/
+    padding: 24px; /*Espaço interno ao redor dos links*/
+    gap: 20px; /*Espaço entre um link e outro*/
+    background-color: rgba(245, 247, 250, 0.85); /*Cor de Fundo do menu*/
+    border-bottom: 1px solid var(--cor-fundo); /*Linha fina na base, igual à do cabeçalho*/
+  }
+}
+
+.saudacao {
+  font-family: var(--fonte-mono); /*Fonte monoespaçada, combinando com a etiqueta e o cargo*/
+  font-size: 20px; /*Tamanho do texto da saudação*/
+  color: var(--cor-primaria-escura); /*Verde mais escuro, com bom contraste no fundo salmão*/
+  margin-bottom: 12px; /*Espaço abaixo da saudação*/
+}
+
+/*Modo Escuro*/
+body.escuro {
+  --cor-fundo: #151a22; /*Fundo da página: azul-marinho bem escuro*/
+  --cor-fundo-alt: #1e2530; /*Seções alternadas e cartões, um pouco mais claros*/
+  --cor-texto: #f2f4f7; /*Texto principal: quase branco*/
+  --cor-texto-suave: #b4bcc8; /*Texto secundário: cinza-claro*/
+  --cor-primaria: #8fb39f; /*Verde-sálvia mais claro, para destacar no fundo escuro*/
+  --cor-primaria-escura: #a9c8b7; /*Cor do hover (no escuro, ficar mais clara dá o retorno visual)*/
+  --cor-texto-variacao: #8fb39f; /*Destaque da logo*/
+  --cor-borda: #3a4a42; /*Linhas e contornos discretos*/
+  --sombra-card: 0 8px 24px rgba(0, 0, 0, 0.4); /*Sombra mais forte, para aparecer no fundo escuro*/
+  --cor-cabecalho: rgba(21, 26, 34, 0.85); /*Cabeçalho translúcido escuro*/
+  --cor-rodape: #0d1117; /*Seção de contato, o tom mais escuro da página*/
+  --cor-texto-botao: #101828; /*Texto escuro sobre o botão verde-claro*/
+  --cor-primaria-fraca: rgba(143, 179, 159, 0.15); /*Fundo de etiquetas com o verde claro*/
+}

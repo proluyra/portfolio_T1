@@ -1,46 +1,61 @@
 <html>
     <head>
-        <meta charset="UTF-8"/>
-        <title>SEU NOME | Portfólio</title>
-        <link href="img/icone.png" rel="shortcut icon"/>
-        <link href="css/estilo.css" rel="stylesheet"/>
+        <title>Nome Sobrenome | Portfólio</title>
+        <link rel="shortcut icon" href="img/icone.png">
+        <link rel="stylesheet" href="css/estilo.css">
+        <!-- Fontes do Google Fonts: uma para títulos, uma para o texto normal
+       e uma "monoespaçada" (letras com a mesma largura, como em editores
+       de código) usada nos detalhes que lembram tags de HTML. -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
-        <header class="cabecalho"><!--Cabeçalho do conteúdo da página-->
+        <!--Cabeçalho da página-->
+        <header class="cabecalho">
             <div class="container">
-                <a href="#" class="nome">&lt;<span>Nome</span>/&gt;</a>
-                <nav class="menu"><!--Área de navegação / Menu-->
+                <a href="#" class="logo">&lt;<span>Nome</span>/&gt;</a>
+                <!--Barra de navegação - menu-->
+                <nav class="menu">
                     <a href="#sobre">Sobre</a>
                     <a href="#formacao">Formação</a>
                     <a href="#cursos">Cursos</a>
                     <a href="#projetos">Projetos</a>
-                    <a href="#contatos">Contatos</a>
+                    <a href="#contato">Contato</a>
                 </nav>
+                <button class="botao-tema" id="botao-tema" aria-label="Alternar modo escuro">🌙</button>
+                <button class="menu-toggle" aria-label="Abrir menu">☰</button>
             </div>
         </header>
-        <main> <!--Conteúdo principal da página-->
-            <section class="apresentacao"> <!--Área de apresentação-->
-                <div class="container"><!--DIV GERAL-->
-                    <div class="apresentacao-texto"><!--DIV Texto-->
-                        <span class="tag-secao">&lt;hello-world/&gt;</span>
+        <!--Parte central do conteúdo-->
+        <main>
+            <!--Área de apresentação-->
+            <section class="apresentacao">
+                <div class="container">
+                    <div class="apresentacao-texto">
+                        <span class="tag-secao">&lt;ola-mundo&gt;</span>
+                        <p class="saudacao" id="saudacao"></p>
                         <h1 class="apresentacao-titulo">Nome <span class="destaque">Sobrenome</span></h1>
-                        <h3 class="apresentacao-cargo">Desenvolvedora Front-End em formação</h3>
-                        <p class="apresentacao-bio">Estudante de Análise e Desenvolvimento de Sistemas apaixonada por transformar ideias em interfaces simples, acessíveis e bonitas. Aqui você encontra minha formação, os cursos que já fiz e os projetos em que coloquei a mão no código.</p>
-                        
-                        <div class="apresentacao-botoes"> <!--Botões da Apresentação-->
-                            <a href="#" class="botao botao-primario">Ver projetos</a>
-                            <a href="#" class="botao botao-secundario">Fale comigo</a>
+                        <p class="apresentacao-cargo">Desenvolvedora Front-end em formação</p>
+                        <p class="apresentacao-bio">
+                        Estudante de Análise e Desenvolvimento de Sistemas apaixonada por
+                        transformar ideias em interfaces simples, acessíveis e bonitas.
+                        Aqui você encontra minha formação, os cursos que já fiz e os
+                        projetos em que coloquei a mão no código.
+                        </p>
+                        <div class="apresentacao-botoes">
+                        <a href="#projetos" class="botao botao-primario">Ver projetos</a>
+                        <a href="#contato" class="botao botao-secundario">Fale comigo</a>
                         </div>
                     </div>
-                    <div class="apresentacao-foto"><!--DIV da Foto-->
-                        <img src="https://uploads.onecompiler.io/44zhf3tt5/44zhfcbxg/perfil.png" width="40%" />
+
+                    <div class="apresentacao-foto">
+                        <img src="img/perfil.png" alt="Olá! Bem vindo ao meu portfólio.">
                     </div>
                 </div>
             </section>
-          
+            
             <!-- ======================= SOBRE MIM ======================= -->
             <section class="sobre" id="sobre">
                 <div class="container">
@@ -72,7 +87,7 @@
                     </div>
                 </div>
             </section>
-            
+
             <!-- ======================= FORMAÇÃO ACADÊMICA ======================= -->
             <section class="formacao" id="formacao">
                 <div class="container">
@@ -97,6 +112,7 @@
                     </ul>
                 </div>
             </section>
+
             <!-- ======================= CURSOS ======================= -->
             <section class="cursos" id="cursos">
                 <div class="container">
@@ -135,6 +151,7 @@
                     </div>
                 </div>
             </section>
+
             <!-- ======================= PROJETOS ======================= -->
             <section class="projetos" id="projetos">
                 <div class="container">
@@ -144,7 +161,7 @@
                     <div class="projetos-grid">
                         <div class="projeto-card">
                             <div class="projeto-imagem">
-                                <img src="https://uploads.onecompiler.io/44zhf3tt5/44zhfcbxg/projeto1.svg" alt="Tela do projeto App do Tempo">
+                                <img src="img/projeto1.svg" alt="Tela do projeto App do Tempo">
                             </div>
                             <div class="projeto-corpo">
                                 <h3>App do Tempo</h3>
@@ -163,7 +180,7 @@
 
                         <div class="projeto-card">
                             <div class="projeto-imagem">
-                                <img src="https://uploads.onecompiler.io/44zhf3tt5/44zhfcbxg/projeto2.svg" alt="Tela do projeto Loja Virtual">
+                                <img src="img/projeto2.svg" alt="Tela do projeto Loja Virtual">
                             </div>
                             <div class="projeto-corpo">
                                 <h3>Catálogo de Loja Virtual</h3>
@@ -182,7 +199,7 @@
 
                         <div class="projeto-card">
                             <div class="projeto-imagem">
-                                <img src="https://uploads.onecompiler.io/44zhf3tt5/44zhfcbxg/projeto3.svg" alt="Tela do projeto Lista de Tarefas">
+                                <img src="img/projeto3.svg" alt="Tela do projeto Lista de Tarefas">
                             </div>
                             <div class="projeto-corpo">
                                 <h3>Lista de Tarefas</h3>
@@ -221,5 +238,6 @@
                 <p class="rodape-texto">&lt;/&gt; feito com HTML e CSS</p>
             </div>
         </footer>
+        <script src="js/scripts.js"></script>
     </body>
 </html>
